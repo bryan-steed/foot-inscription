@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin foot</title>
+<style>body{font-family:sans-serif;max-width:700px;margin:30px auto;padding:0 16px}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #ccc;padding:8px;text-align:left}
+input,button,select{padding:8px;font-size:15px}</style></head>
+<body>
+<div id="loginBox">
+<h2>Connexion admin</h2>
+<input id="email" placeholder="Email"><br><br>
+<input id="pw" type="password" placeholder="Mot de passe"><br><br>
+<button onclick="connexion()">Se connecter</button>
+</div>
+<div id="app" style="display:none">
+<h2>Joueurs inscrits (<span id="n">0</span>)</h2>
+<table><thead><tr><th>Nom</th><th>Prénom</th><th>Poste demandé</th><th>Poste assigné</th></tr></thead>
+<tbody id="rows"></tbody></table>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script>
+firebase.initializeApp({
+  apiKey: "AIzaSyCui5O9S4OVfHDs4zpN2569slXZQ7UQv-w",
+  authDomain: "foot-ipnet.firebaseapp.com",
+  projectId: "foot-ipnet",
+  storageBucket: "foot-ipnet.firebasestorage.app",
+  messagingSenderId: "505997945254",
+  appId: "1:505997945254:web:0eb1f27164b65502904767"
+});
+const db = firebase.firestore();
+const postes = ["","Gardien","Défenseur","Milieu","Ailier","Attaquant"];
+function connexion(){
+  firebase.auth().signInWithEmailAndPassword(
+    document.getElementById('email').value,
+    document.getElementById('pw').value
+  ).catch(() => alert("Connexion refusée"));
+}
+firebase.auth().onAuthStateChanged(u => {
+  document.getElementById('loginBox').style.display = u ? 'none' : 'block';
+  document.getElementById('app').style.display = u ? 'block' : 'none';
+  if (u) charger();
+});
+function charger(){
+  db.collection('joueurs').orderBy('date').onSnapshot(snap => {
+    document.getElementById('n').textContent = snap.size;
+    let html = '';
+    snap.forEach(d => {
+      const j = d.data();
+      const opts = postes.map(p =>
+        '<option ' + (p === j.assigne ? 'selected' : '') + '>' + p + '</option>').join('');
+      html += '<tr><td>' + j.nom + '</td><td>' + j.prenom + '</td><td>' + j.poste + '</td>' +
+        '<td><select onchange="assigner(\'' + d.id + '\',this.value)">' + opts + '</select></td></tr>';
+    });
+    document.getElementById('rows').innerHTML = html;
+  });
+}
+function assigner(id, p){ db.collection('joueurs').doc(id).update({assigne: p}); }
+</script></body></html>
