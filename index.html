@@ -1,35 +1,76 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang='fr'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
 <title>Inscription foot</title>
-<style>body{font-family:sans-serif;max-width:400px;margin:40px auto;padding:0 16px}
-input,select,button{width:100%;padding:12px;margin:8px 0;font-size:16px;box-sizing:border-box}
-button{background:#1b8a3a;color:#fff;border:0;border-radius:6px}</style></head>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:sans-serif;
+ background:repeating-linear-gradient(90deg,#1e7a35 0 70px,#24913d 70px 140px);overflow:hidden}
+body::before{content:'';position:fixed;inset:18px;border:3px solid rgba(255,255,255,.5);border-radius:8px}
+body::after{content:'';position:fixed;top:50%;left:50%;width:240px;height:240px;margin:-120px 0 0 -120px;
+ border:3px solid rgba(255,255,255,.4);border-radius:50%}
+.card{position:relative;z-index:1;background:rgba(255,255,255,.96);width:min(400px,90vw);padding:28px;
+ border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.35);animation:monte .7s ease both;text-align:center}
+@keyframes monte{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+h2{margin:0 0 14px;color:#14532d}
+input,select,button{width:100%;padding:13px;margin:7px 0;font-size:16px;border-radius:8px}
+input,select{border:1px solid #bbb}
+button{background:#1b8a3a;color:#fff;border:0;cursor:pointer;transition:transform .15s,background .15s}
+button:hover{background:#14702e;transform:scale(1.02)}
+#ok{display:none}
+#ok.show{display:block}
+.check{width:120px;height:120px;display:block;margin:0 auto 10px}
+.check circle{fill:none;stroke:#1b8a3a;stroke-width:3;stroke-dasharray:166;stroke-dashoffset:166}
+.check path{fill:none;stroke:#1b8a3a;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;
+ stroke-dasharray:48;stroke-dashoffset:48}
+#ok.show .check circle{animation:trace .7s ease forwards}
+#ok.show .check path{animation:trace .4s .6s ease forwards}
+#ok.show .check{animation:pop .4s 1s ease}
+@keyframes trace{to{stroke-dashoffset:0}}
+@keyframes pop{50%{transform:scale(1.15)}}
+#ok p{color:#14532d;font-size:18px;font-weight:bold;margin:6px 0}
+#ok button{background:#fff;color:#1b8a3a;border:2px solid #1b8a3a}
+</style></head>
 <body>
+<div class='card'>
+<div id='formBox'>
 <h2>⚽ Inscription match</h2>
-<form id="f">
-<input id="nom" placeholder="Nom" required>
-<input id="prenom" placeholder="Prénom" required>
-<select id="poste" required>
-<option value="">Ton poste</option>
+<form id='f'>
+<input id='nom' placeholder='Nom' required>
+<input id='prenom' placeholder='Prénom' required>
+<select id='poste' required>
+<option value=''>Ton poste</option>
 <option>Gardien</option><option>Défenseur</option>
 <option>Milieu</option><option>Ailier</option><option>Attaquant</option>
 </select>
 <button>Je m'inscris</button>
 </form>
-<p id="msg"></p>
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<p id='msg'></p>
+</div>
+<div id='ok'>
+<svg class='check' viewBox='0 0 52 52'>
+<circle cx='26' cy='26' r='25'/>
+<path d='M14 27l8 8 16-16'/>
+</svg>
+<p>Inscription enregistrée !</p>
+<p style='font-weight:normal;font-size:15px'>Merci, à bientôt sur le terrain.</p>
+<button id='encore'>Inscrire quelqu'un d'autre</button>
+</div>
+</div>
+<script src='https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js'></script>
+<script src='https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js'></script>
 <script>
 firebase.initializeApp({
-  apiKey: "AIzaSyCui5O9S4OVfHDs4zpN2569slXZQ7UQv-w",
-  authDomain: "foot-ipnet.firebaseapp.com",
-  projectId: "foot-ipnet",
-  storageBucket: "foot-ipnet.firebasestorage.app",
-  messagingSenderId: "505997945254",
-  appId: "1:505997945254:web:0eb1f27164b65502904767"
+  apiKey: 'AIzaSyCui5O9S4OVfHDs4zpN2569slXZQ7UQv-w',
+  authDomain: 'foot-ipnet.firebaseapp.com',
+  projectId: 'foot-ipnet',
+  storageBucket: 'foot-ipnet.firebasestorage.app',
+  messagingSenderId: '505997945254',
+  appId: '1:505997945254:web:0eb1f27164b65502904767'
 });
 const db = firebase.firestore();
+const formBox = document.getElementById('formBox');
+const ok = document.getElementById('ok');
 document.getElementById('f').onsubmit = async e => {
   e.preventDefault();
   try {
@@ -37,13 +78,18 @@ document.getElementById('f').onsubmit = async e => {
       nom: document.getElementById('nom').value.trim(),
       prenom: document.getElementById('prenom').value.trim(),
       poste: document.getElementById('poste').value,
-      assigne: "",
+      assigne: '',
       date: firebase.firestore.FieldValue.serverTimestamp()
     });
-    document.getElementById('msg').textContent = "Inscription enregistrée, merci !";
     e.target.reset();
+    formBox.style.display = 'none';
+    ok.classList.add('show');
   } catch (err) {
-    document.getElementById('msg').textContent = "Erreur, réessaie.";
+    document.getElementById('msg').textContent = 'Erreur, réessaie.';
   }
+};
+document.getElementById('encore').onclick = () => {
+  ok.classList.remove('show');
+  formBox.style.display = 'block';
 };
 </script></body></html>
