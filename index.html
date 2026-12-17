@@ -71,8 +71,30 @@ firebase.initializeApp({
 const db = firebase.firestore();
 const formBox = document.getElementById('formBox');
 const ok = document.getElementById('ok');
+
+function note(ctx, freq, debut, duree){
+  const o = ctx.createOscillator();
+  const g = ctx.createGain();
+  o.type = 'sine';
+  o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, ctx.currentTime + debut);
+  g.gain.exponentialRampToValueAtTime(0.35, ctx.currentTime + debut + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + debut + duree);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(ctx.currentTime + debut);
+  o.stop(ctx.currentTime + debut + duree + 0.05);
+}
+function sonSucces(ctx){
+  if (!ctx) return;
+  if (ctx.state === 'suspended') ctx.resume();
+  note(ctx, 880, 0.6, 0.25);
+  note(ctx, 1318, 0.8, 0.5);
+}
+
 document.getElementById('f').onsubmit = async e => {
   e.preventDefault();
+  let ctx = null;
+  try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (x) {}
   try {
     await db.collection('joueurs').add({
       nom: document.getElementById('nom').value.trim(),
@@ -84,6 +106,7 @@ document.getElementById('f').onsubmit = async e => {
     e.target.reset();
     formBox.style.display = 'none';
     ok.classList.add('show');
+    sonSucces(ctx);
   } catch (err) {
     document.getElementById('msg').textContent = 'Erreur, réessaie.';
   }
