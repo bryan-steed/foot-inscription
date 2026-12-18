@@ -1,151 +1,205 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Inscription foot</title>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#050b24">
+<title>Inscription match de foot</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--n:#39ff14}
+:root{--n:#39ff14;--ink:#02040c;--card:#0b1640;--line:#2a428a;--mut:#a9b9e6}
 *{box-sizing:border-box;margin:0}
-body{min-height:100vh;font-family:Rajdhani,system-ui,sans-serif;color:#fff;background:#02040c;overflow-x:hidden}
+body{min-height:100vh;font-family:'Source Sans 3',system-ui,sans-serif;color:#fff;background:var(--ink);overflow-x:hidden}
 .stage{position:fixed;inset:0;perspective:650px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#0d1f55 0%,#050b24 45%,#010206 100%)}
 .light{position:absolute;top:-10%;width:45vw;height:70vh;background:radial-gradient(ellipse at 50% 0%,rgba(150,190,255,.35),transparent 65%);filter:blur(10px);animation:flick 6s infinite alternate}
 .l1{left:-5%;transform:rotate(18deg)}.l2{right:-5%;transform:rotate(-18deg);animation-delay:-3s}
 @keyframes flick{from{opacity:.5}to{opacity:1}}
-.pitch{position:absolute;left:50%;bottom:-35%;width:170vw;height:130vh;margin-left:-85vw;transform:rotateX(70deg);transform-origin:50% 100%;
-background:repeating-linear-gradient(0deg,rgba(20,90,50,.6) 0 80px,rgba(10,60,35,.6) 80px 160px);border:5px solid rgba(255,255,255,.55);animation:sway 14s ease-in-out infinite alternate}
+.pitch{position:absolute;left:50%;bottom:-35%;width:170vw;height:130vh;margin-left:-85vw;transform:rotateX(70deg);transform-origin:50% 100%;background:repeating-linear-gradient(0deg,rgba(20,90,50,.6) 0 80px,rgba(10,60,35,.6) 80px 160px);border:5px solid rgba(255,255,255,.55);animation:sway 14s ease-in-out infinite alternate}
 @keyframes sway{from{transform:rotateX(70deg) rotateZ(-2deg)}to{transform:rotateX(70deg) rotateZ(2deg)}}
 .pitch i{position:absolute;border:4px solid rgba(255,255,255,.55)}
 .mid{left:0;right:0;top:50%;height:0;border-width:4px 0 0}
 .circ{left:50%;top:50%;width:380px;height:380px;margin:-190px 0 0 -190px;border-radius:50%}
-.box{left:50%;width:46%;height:20%;margin-left:-23%}
-.b1{top:0;border-top:0}.b2{bottom:0;border-bottom:0}
+.box{left:50%;width:46%;height:20%;margin-left:-23%}.b1{top:0;border-top:0}.b2{bottom:0;border-bottom:0}
 .fog{position:absolute;inset:0;background:linear-gradient(180deg,#010206 0%,rgba(3,8,26,.8) 40%,transparent 78%),radial-gradient(ellipse at 50% 100%,transparent 40%,rgba(0,0,0,.75))}
-.wrap{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
-.panel{width:min(760px,100%);background:rgba(6,12,36,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(57,255,20,.25);border-radius:24px;padding:34px 28px;box-shadow:0 0 60px rgba(57,255,20,.08),0 30px 80px rgba(0,0,0,.6);animation:rise .8s ease both}
-@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.97)}to{opacity:1;transform:none}}
-h1{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:clamp(36px,8vw,60px);letter-spacing:3px;text-align:center;line-height:1}
-h1 span{color:var(--n);text-shadow:0 0 18px var(--n)}
-.sub{text-align:center;color:#9db0d9;margin:8px 0 20px;font-size:19px}
-.steps{display:flex;gap:10px;justify-content:center;margin-bottom:22px}
-.dot{width:70px;height:6px;border-radius:6px;background:#1b2750;transition:.4s}
-.dot.on{background:var(--n);box-shadow:0 0 12px var(--n)}
+.wrap{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.panel{width:min(780px,100%);background:rgba(6,12,36,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(57,255,20,.28);border-radius:26px;padding:34px 28px;box-shadow:0 0 70px rgba(57,255,20,.09),0 30px 80px rgba(0,0,0,.65);animation:rise .8s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(36px) scale(.97)}to{opacity:1;transform:none}}
+.badge{display:block;width:max-content;margin:0 auto 12px;padding:6px 14px;border:1px solid rgba(57,255,20,.5);border-radius:40px;color:var(--n);font-weight:700;font-size:14px;letter-spacing:2px;text-transform:uppercase}
+h1{font:400 clamp(40px,9vw,68px)/1 'Bebas Neue',Impact,sans-serif;letter-spacing:3px;text-align:center}
+h1 span{color:var(--n);text-shadow:0 0 22px var(--n)}
+.sub{text-align:center;color:var(--mut);margin:10px 0 22px;font-size:19px}
+.steps{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:24px;font-weight:700;font-size:15px;color:var(--mut)}
+.st{display:flex;align-items:center;gap:8px}
+.st b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);font-size:14px;transition:.4s}
+.st.on{color:#fff}.st.on b{background:var(--n);border-color:var(--n);color:#021a00;box-shadow:0 0 14px var(--n)}
+.bar{width:60px;height:4px;border-radius:4px;background:#1b2750;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--n);transition:width .5s}
 .step{display:none}.step.show{display:block;animation:rise .5s ease both}
-input{width:100%;padding:16px 18px;margin:8px 0;font:600 20px Rajdhani,sans-serif;color:#fff;background:rgba(255,255,255,.06);border:1px solid #27407f;border-radius:12px;outline:0;transition:.25s}
-input:focus{border-color:var(--n);box-shadow:0 0 0 3px rgba(57,255,20,.2)}
-.btn{display:block;width:100%;margin-top:18px;padding:16px;font:400 24px 'Bebas Neue',Impact,sans-serif;letter-spacing:3px;color:#021a00;background:var(--n);border:0;border-radius:14px;cursor:pointer;box-shadow:0 0 24px rgba(57,255,20,.55);transition:.2s}
-.btn:hover:not(:disabled){transform:translateY(-3px) scale(1.02);box-shadow:0 0 42px var(--n)}
-.btn:disabled{opacity:.3;cursor:not-allowed;box-shadow:none}
-.back{background:none;border:0;color:#9db0d9;font:600 17px Rajdhani,sans-serif;margin:12px auto 0;display:block;cursor:pointer}
+label{display:block;margin:14px 0 6px;font-weight:700;font-size:16px;color:#dbe5ff}
+input{width:100%;min-height:54px;padding:12px 16px;font:600 20px 'Source Sans 3',sans-serif;color:#fff;background:rgba(255,255,255,.07);border:1.5px solid var(--line);border-radius:12px;outline:0;transition:.25s}
+input:focus{border-color:var(--n);box-shadow:0 0 0 3px rgba(57,255,20,.25)}
+input.bad{border-color:#ff6b6b}
+.err{min-height:20px;color:#ff8a8a;font-size:15px;margin-top:4px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;margin-top:20px;padding:14px;font:400 26px 'Bebas Neue',Impact,sans-serif;letter-spacing:3px;color:#021a00;background:var(--n);border:0;border-radius:14px;cursor:pointer;box-shadow:0 0 26px rgba(57,255,20,.55);transition:transform .2s,box-shadow .2s}
+.btn:hover:not(:disabled){transform:translateY(-3px) scale(1.02);box-shadow:0 0 44px var(--n)}
+.btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+.btn:focus-visible,.card:focus-visible,.back:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.spin{width:20px;height:20px;border:3px solid #021a00;border-top-color:transparent;border-radius:50%;animation:rot .7s linear infinite;display:none}
+.loading .spin{display:block}@keyframes rot{to{transform:rotate(360deg)}}
+.back{display:block;margin:12px auto 0;min-height:44px;padding:8px 16px;background:none;border:0;color:var(--mut);font:600 17px 'Source Sans 3',sans-serif;cursor:pointer}
+.back:hover{color:#fff}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;perspective:1000px}
-@media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}}
-.card{height:158px;cursor:pointer;transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s,border-color .3s;border-radius:18px;background:linear-gradient(145deg,#12245c,#070f2c);border:1px solid #27407f;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.ic{font-size:50px;transform:translateZ(55px);filter:drop-shadow(0 14px 8px rgba(0,0,0,.6));transition:transform .3s}
-.card b{font:400 26px 'Bebas Neue',Impact,sans-serif;letter-spacing:2px;transform:translateZ(36px)}
-.card small{color:#8aa0d6;font-size:15px;transform:translateZ(20px)}
-.card.sel{border-color:var(--n);box-shadow:0 0 30px rgba(57,255,20,.6),inset 0 0 25px rgba(57,255,20,.15)}
-.card.sel .ic{transform:translateZ(85px) scale(1.15)}
-.card.sel b{color:var(--n)}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr)}.panel{padding:26px 16px}}
+.card{height:186px;font:inherit;color:#fff;cursor:pointer;transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s,border-color .3s;border-radius:18px;background:linear-gradient(145deg,#14297a,#070f2c);border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px}
+.card svg{width:62px;height:82px;transform:translateZ(55px);filter:drop-shadow(0 14px 8px rgba(0,0,0,.6));transition:transform .3s}
+.card b{font:400 27px 'Bebas Neue',Impact,sans-serif;letter-spacing:2px;transform:translateZ(36px);margin-top:4px}
+.card small{color:var(--mut);font-size:15px;transform:translateZ(20px)}
+.card[aria-checked=true]{border-color:var(--n);box-shadow:0 0 32px rgba(57,255,20,.6),inset 0 0 26px rgba(57,255,20,.16)}
+.card[aria-checked=true] svg{transform:translateZ(85px) scale(1.12)}
+.card[aria-checked=true] b{color:var(--n)}
+.dot{fill:var(--n);filter:drop-shadow(0 0 4px var(--n))}
+.card[aria-checked=true] .dot{animation:pl 1.2s infinite}@keyframes pl{50%{r:6}}
 .done{text-align:center}
-.done svg{width:130px;height:130px;margin:0 auto 6px;display:block;filter:drop-shadow(0 0 14px var(--n))}
+.done svg.ck{width:130px;height:130px;margin:0 auto 6px;display:block;filter:drop-shadow(0 0 16px var(--n))}
 .done circle{fill:none;stroke:var(--n);stroke-width:3;stroke-dasharray:166;stroke-dashoffset:166;animation:tr .8s ease forwards}
 .done path{fill:none;stroke:var(--n);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:48;stroke-dashoffset:48;animation:tr .5s .7s ease forwards}
 @keyframes tr{to{stroke-dashoffset:0}}
-.done h2{font:400 40px 'Bebas Neue',Impact,sans-serif;letter-spacing:3px;color:var(--n);text-shadow:0 0 16px var(--n)}
-.done p{font-size:20px;color:#c9d6f5;margin-top:10px}
-.pill{display:inline-block;margin-top:16px;padding:10px 22px;border:1px solid var(--n);border-radius:40px;color:var(--n);font-weight:700;font-size:20px;animation:pulse 2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 28px rgba(57,255,20,.7)}}
-#msg{text-align:center;color:#ff6b6b;margin-top:10px}
+.done h2{font:400 44px 'Bebas Neue',Impact,sans-serif;letter-spacing:3px;color:var(--n);text-shadow:0 0 18px var(--n)}
+.done p{font-size:20px;color:#d3defa;margin-top:10px}
+.tl{display:flex;justify-content:center;gap:0;margin:24px auto 0;max-width:520px}
+.tl div{flex:1;font-size:14px;font-weight:700;color:var(--mut);position:relative;padding-top:26px}
+.tl div::before{content:'';position:absolute;top:0;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#1b2750;border:2px solid var(--line)}
+.tl div::after{content:'';position:absolute;top:8px;left:-50%;width:100%;height:3px;background:#1b2750;z-index:-1}
+.tl div:first-child::after{display:none}
+.tl .ok{color:#fff}.tl .ok::before{background:var(--n);border-color:var(--n);box-shadow:0 0 12px var(--n)}
+.tl .now{color:var(--n)}.tl .now::before{border-color:var(--n);animation:pl2 1.6s infinite}
+@keyframes pl2{50%{box-shadow:0 0 18px var(--n)}}
+.cf{position:fixed;left:50%;top:38%;width:9px;height:15px;z-index:9;pointer-events:none;animation:fly 1.6s cubic-bezier(.1,.7,.3,1) forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.done circle,.done path{stroke-dashoffset:0}.cf{display:none}}
 </style></head>
 <body>
 <div class="stage"><div class="light l1"></div><div class="light l2"></div>
-<div class="pitch"><i class="mid"></i><i class="circ"></i><i class="box b1"></i><i class="box b2"></i></div>
-<div class="fog"></div></div>
-<div class="wrap"><div class="panel">
-<h1>INSCRIPTION <span>MATCH</span></h1>
-<div class="steps" id="steps"><div class="dot on" id="d1"></div><div class="dot" id="d2"></div></div>
+<div class="pitch"><i class="mid"></i><i class="circ"></i><i class="box b1"></i><i class="box b2"></i></div><div class="fog"></div></div>
+<main class="wrap"><div class="panel">
+<span class="badge">Match à 11</span>
+<h1>REJOINS LE <span>MATCH</span></h1>
 
-<div class="step show" id="s1">
-<p class="sub">Étape 1 sur 2 : qui es-tu ?</p>
-<input id="nom" placeholder="Nom" autocomplete="family-name">
-<input id="prenom" placeholder="Prénom" autocomplete="given-name">
-<button class="btn" id="next" disabled>SUIVANT</button>
+<div class="steps" id="steps" aria-label="Progression">
+<div class="st on" id="t1"><b>1</b>Identité</div><div class="bar"><i id="pb"></i></div><div class="st" id="t2"><b>2</b>Poste</div>
 </div>
 
-<div class="step" id="s2">
-<p class="sub">Étape 2 sur 2 : choisis ton poste</p>
-<div class="grid" id="grid"></div>
-<button class="btn" id="fin" disabled>TERMINER L'INSCRIPTION</button>
-<button class="back" id="back">← Retour</button>
-<p id="msg"></p>
-</div>
+<section class="step show" id="s1">
+<p class="sub">Dis-nous qui tu es.</p>
+<label for="nom">Nom</label>
+<input id="nom" autocomplete="family-name" maxlength="40">
+<label for="prenom">Prénom</label>
+<input id="prenom" autocomplete="given-name" maxlength="40">
+<p class="err" id="e1" role="alert"></p>
+<button class="btn" id="next" type="button">SUIVANT</button>
+</section>
 
-<div class="step done" id="s3">
-<svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="25"/><path d="M14 27l8 8 16-16"/></svg>
+<section class="step" id="s2">
+<p class="sub">Choisis le poste que tu veux jouer.</p>
+<div class="grid" id="grid" role="radiogroup" aria-label="Poste souhaité"></div>
+<p class="err" id="e2" role="alert"></p>
+<button class="btn" id="fin" type="button" disabled><span class="spin"></span><span id="ft">TERMINER L'INSCRIPTION</span></button>
+<button class="back" id="back" type="button">← Modifier mon nom</button>
+</section>
+
+<section class="step done" id="s3">
+<svg class="ck" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25"/><path d="M14 27l8 8 16-16"/></svg>
 <h2>INSCRIPTION REÇUE</h2>
-<p><b id="who"></b>, ton poste souhaité : <b id="wp" style="color:var(--n)"></b></p>
-<p>Patiente un peu : on va t'annoncer à quel poste tu es assigné.</p>
-<span class="pill">⏳ En attente de ton poste</span>
-</div>
-</div></div>
+<p><b id="who"></b>, tu as demandé le poste de <b id="wp" style="color:var(--n)"></b>.</p>
+<p>Patiente un peu : l'organisateur va t'annoncer ton poste.</p>
+<div class="tl"><div class="ok">Inscrit</div><div class="now">Assignation en cours</div><div>Poste annoncé</div></div>
+</section>
+</div></main>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 <script>
 firebase.initializeApp({
-  apiKey: "AIzaSyCui5O9S4OVfHDs4zpN2569slXZQ7UQv-w",
-  authDomain: "foot-ipnet.firebaseapp.com",
-  projectId: "foot-ipnet",
-  storageBucket: "foot-ipnet.firebasestorage.app",
-  messagingSenderId: "505997945254",
-  appId: "1:505997945254:web:0eb1f27164b65502904767"
+  apiKey: "AIzaSyAt4Csu_hPxrEZIDsUIMRWrtlsvn-Jlc3w",
+  authDomain: "inscription-nathalie-yamb.firebaseapp.com",
+  projectId: "inscription-nathalie-yamb",
+  storageBucket: "inscription-nathalie-yamb.firebasestorage.app",
+  messagingSenderId: "212242679737",
+  appId: "1:212242679737:web:0941a8c2f2a1d8fcf29868"
 });
 const db = firebase.firestore();
 const $ = id => document.getElementById(id);
-const postes = [["Gardien","🧤","Dernier rempart"],["Défenseur","🛡️","Le mur"],["Latéral","🏃","Couloirs et centres"],
-["Milieu","🎯","Chef d'orchestre"],["Ailier","⚡","Vitesse et dribbles"],["Attaquant","⚽","Le finisseur"]];
+const KEY = 'foot_inscrit';
+const postes = [["Gardien","Dernier rempart",30,70],["Défenseur","Le mur",30,55],["Latéral","Couloirs et centres",9,48],
+["Milieu","Chef d'orchestre",30,36],["Ailier","Vitesse et dribbles",52,20],["Attaquant","Le finisseur",30,11]];
 let poste = "";
+const mini = (x, y) => '<svg viewBox="0 0 60 80" aria-hidden="true"><rect x="2" y="2" width="56" height="76" rx="3" fill="rgba(20,110,60,.55)" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/>' +
+  '<path d="M2 40h56M18 2v16h24V2M18 78V62h24v16" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.2"/><circle cx="30" cy="40" r="8" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.2"/>' +
+  '<circle class="dot" cx="' + x + '" cy="' + y + '" r="4.5"/></svg>';
 function go(n){
   document.querySelectorAll('.step').forEach(s => s.classList.remove('show'));
-  $('s'+n).classList.add('show');
-  $('d2').classList.toggle('on', n >= 2);
+  $('s' + n).classList.add('show');
+  $('t2').classList.toggle('on', n >= 2);
+  $('pb').style.width = n >= 2 ? '100%' : '0';
   if (n === 3) $('steps').style.display = 'none';
 }
-function verif(){ $('next').disabled = !($('nom').value.trim() && $('prenom').value.trim()); }
-$('nom').oninput = verif; $('prenom').oninput = verif;
-$('next').onclick = () => go(2);
+function boom(){
+  const col = ['#39ff14', '#ffffff', '#4f8bff'];
+  for (let i = 0; i < 44; i++){
+    const e = document.createElement('i'); e.className = 'cf';
+    e.style.background = col[i % 3];
+    e.style.setProperty('--x', (Math.random() * 520 - 260) + 'px');
+    e.style.setProperty('--y', (Math.random() * 380 - 120) + 'px');
+    e.style.setProperty('--r', (Math.random() * 720) + 'deg');
+    document.body.appendChild(e); setTimeout(() => e.remove(), 1700);
+  }
+}
+function showDone(prenom, p){ $('who').textContent = prenom; $('wp').textContent = p; go(3); }
+function suivant(){
+  const ok1 = $('nom').value.trim(), ok2 = $('prenom').value.trim();
+  $('nom').classList.toggle('bad', !ok1); $('prenom').classList.toggle('bad', !ok2);
+  if (!ok1 || !ok2){ $('e1').textContent = "Entre ton nom et ton prénom pour continuer."; (!ok1 ? $('nom') : $('prenom')).focus(); return; }
+  $('e1').textContent = ''; go(2);
+}
+$('next').onclick = suivant;
+[$('nom'), $('prenom')].forEach(i => i.addEventListener('keydown', e => { if (e.key === 'Enter') suivant(); }));
 $('back').onclick = () => go(1);
-const base = c => c.classList.contains('sel') ? 'translateZ(30px) ' : '';
-postes.forEach(([nom, ic, desc]) => {
-  const c = document.createElement('div');
-  c.className = 'card';
-  c.innerHTML = '<span class="ic">' + ic + '</span><b>' + nom + '</b><small>' + desc + '</small>';
-  c.addEventListener('pointermove', e => {
-    const r = c.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-    c.style.transform = base(c) + 'rotateX(' + (-y * 30) + 'deg) rotateY(' + (x * 30) + 'deg) scale(1.06)';
-  });
-  c.addEventListener('pointerleave', () => { c.style.transform = base(c); });
+const base = c => c.getAttribute('aria-checked') === 'true' ? 'translateZ(30px) ' : '';
+const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+postes.forEach(([nom, desc, x, y]) => {
+  const c = document.createElement('button');
+  c.type = 'button'; c.className = 'card'; c.setAttribute('role', 'radio'); c.setAttribute('aria-checked', 'false');
+  c.innerHTML = mini(x, y) + '<b>' + nom + '</b><small>' + desc + '</small>';
+  if (!reduit){
+    c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+      c.style.transform = base(c) + 'rotateX(' + (-py * 30) + 'deg) rotateY(' + (px * 30) + 'deg) scale(1.06)';
+    });
+    c.addEventListener('pointerleave', () => { c.style.transform = base(c); });
+  }
   c.onclick = () => {
-    document.querySelectorAll('.card').forEach(k => { k.classList.remove('sel'); k.style.transform = ''; });
-    c.classList.add('sel'); c.style.transform = base(c);
-    poste = nom; $('fin').disabled = false;
+    document.querySelectorAll('.card').forEach(k => { k.setAttribute('aria-checked', 'false'); k.style.transform = ''; });
+    c.setAttribute('aria-checked', 'true'); c.style.transform = base(c);
+    poste = nom; $('fin').disabled = false; $('e2').textContent = '';
   };
   $('grid').appendChild(c);
 });
 $('fin').onclick = async () => {
-  $('fin').disabled = true; $('msg').textContent = '';
+  if (!poste) return;
+  const b = $('fin'); b.disabled = true; b.classList.add('loading'); $('ft').textContent = 'ENVOI…'; $('e2').textContent = '';
+  const prenom = $('prenom').value.trim();
   try {
     await db.collection('joueurs').add({
-      nom: $('nom').value.trim(), prenom: $('prenom').value.trim(),
-      poste: poste, assigne: "",
+      nom: $('nom').value.trim(), prenom: prenom, poste: poste, assigne: "",
       date: firebase.firestore.FieldValue.serverTimestamp()
     });
-    $('who').textContent = $('prenom').value.trim();
-    $('wp').textContent = poste;
-    go(3);
+    try { localStorage.setItem(KEY, JSON.stringify({ prenom: prenom, poste: poste })); } catch (e) {}
+    showDone(prenom, poste); boom();
   } catch (e) {
-    $('msg').textContent = "Erreur, réessaie.";
-    $('fin').disabled = false;
-  }
+    $('e2').textContent = "L'envoi a échoué. Vérifie ta connexion et réessaie, tes choix sont gardés.";
+    b.disabled = false;
+  } finally { b.classList.remove('loading'); $('ft').textContent = "TERMINER L'INSCRIPTION"; }
 };
+try {
+  const d = JSON.parse(localStorage.getItem(KEY) || 'null');
+  if (d && d.prenom && d.poste) showDone(d.prenom, d.poste);
+} catch (e) {}
 </script></body></html>
